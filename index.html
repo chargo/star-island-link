@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="theme-color" content="#30299f">
+  <title>星島連連看 · Star Island Link</title>
+  <link rel="icon" href="star.svg">
+  <link rel="stylesheet" href="title.css">
+  <link rel="preload" href="sky.png" as="image" media="(orientation:landscape)">
+  <script type="module" src="unlock.js"></script>
+</head>
+<body>
+  <div class="land" aria-hidden="true"></div>
+  <div class="lights" aria-hidden="true"></div>
+  <nav aria-label="遊戲設定">
+    <button class="chip" id="sound" aria-label="關閉音效" title="關閉音效" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9H6V7H8V5H10V3H13V21H10V19H8V17H6V15H2Z"/>
+      <path class="waves" d="M15 8H17V10H19V14H17V16H15V13H17V11H15ZM18 4H20V6H22V9H24V15H22V18H20V20H18V17H20V14H22V10H20V7H18Z"/>
+      <path class="mute" d="M15 8H18V10H20V8H23V11H21V13H23V16H20V14H18V16H15V13H17V11H15Z"/></svg>
+    </button>
+    <button class="chip" id="help" aria-label="玩法說明" title="玩法說明">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5H8V3H17V5H19V11H17V13H14V16H10V12H12V10H15V7H10V9H6ZM10 18H14V22H10Z"/></svg>
+    </button>
+  </nav>
+  <main id="home">
+    <h1><img src="title.png" alt="星島連連看" width="2172" height="724"></h1>
+    <div class="english" lang="en"><i></i>STAR ISLAND LINK<i></i></div>
+    <form id="gate" class="panel" autocomplete="off">
+      <div class="entry">
+        <svg class="lock" viewBox="0 0 20 22" aria-hidden="true"><path fill="#d6cbff" d="M4 8V4H6V2H8V1H12V2H14V4H16V8H13V5H11V4H9V5H7V8Z"/><path fill="#ffd868" d="M2 8H18V20H2Z"/><path fill="#e78c42" d="M2 18H18V21H2Z"/><path d="M8 11H12V14H11V17H9V14H8Z" fill="#3d235f"/></svg>
+        <input id="password" aria-label="遊戲密碼" type="password" placeholder="請輸入遊戲密碼" maxlength="100" autocapitalize="none" spellcheck="false" autocomplete="off" required>
+        <button id="reveal" type="button" aria-label="顯示密碼" title="顯示密碼">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M1 10H3V8H5V6H8V5H16V6H19V8H21V10H23V14H21V16H19V18H16V19H8V18H5V16H3V14H1ZM4 11V13H6V15H9V17H15V15H18V13H20V11H18V9H15V7H9V9H6V11ZM9 10H10V9H14V10H15V14H14V15H10V14H9Z"/><path class="slash" d="M3 2L22 21L20 23L1 4Z"/></svg>
+        </button>
+      </div>
+      <button type="submit" id="start" class="gold"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1H5V3H8V5H11V7H14V9H11V11H8V13H5V15H2Z"/></svg><span>開始遊戲</span></button>
+      <div role="alert" id="error"></div>
+    </form>
+  </main>
+  <main id="game" hidden></main>
+  <dialog class="panel" id="instructions" aria-labelledby="guide-title">
+    <h2 id="guide-title">玩法說明</h2>
+    <p>點選兩隻相同的動物。路線只能水平或垂直移動，最多轉彎兩次，可以繞過棋盤外側。</p>
+    <p>在倒數結束前清空棋盤。按「提示」可找出一對，沒有可消除的組合時會自動洗牌。</p>
+    <p>每關可接關兩次，每次加 60 秒。使用同一個瀏覽器回來，輸入密碼就能繼續上次的進度。</p>
+    <button class="gold">知道了</button>
+  </dialog>
+</body>
+</html>
