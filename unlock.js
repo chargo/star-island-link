@@ -62,6 +62,8 @@ async function unlock(password) {
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(16,28)},key,data.subarray(28));
   return JSON.parse(new TextDecoder().decode(plain));
 }
+const startLabel=location.hash.startsWith('#duo=')?'加入雙人合作':'開始遊戲';
+$('start').querySelector('span').textContent=startLabel;
 $('gate').onsubmit=async event=>{
   event.preventDefault();
   const submit=$('start'), caption=submit.querySelector('span');
@@ -92,6 +94,6 @@ $('gate').onsubmit=async event=>{
     tone([330,247]);
   } finally {
     submit.disabled=false;
-    caption.textContent='開始遊戲';
+    caption.textContent=startLabel;
   }
 };
