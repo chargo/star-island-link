@@ -9,19 +9,27 @@
   <meta name="theme-color" content="#30299f">
   <title>KAWAI 連連看 2 · 2002</title>
   <link rel="icon" href="star.svg">
-  <link rel="stylesheet" href="title.css">
+  <link rel="stylesheet" href="title.css?v=2">
   <link rel="preload" href="sky.png" as="image" media="(orientation:landscape)">
-  <script type="module" src="unlock.js"></script>
+  <script type="module" src="unlock.js?v=2"></script>
 </head>
 <body>
   <div class="land" aria-hidden="true"></div>
   <div class="lights" aria-hidden="true"></div>
   <nav aria-label="遊戲設定">
-    <button class="chip" id="sound" aria-label="關閉音效" title="關閉音效" aria-pressed="true">
+    <div class="audioPair" role="group" aria-label="聲音設定">
+    <button class="chip" id="music" aria-label="開啟音樂" title="開啟音樂" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 21 2V17A4 3.5 0 1 1 18 13.6V8L10 10V19A4 3.5 0 1 1 7 15.6V5.5Z"/>
+      <path class="mute" d="M2 2L22 22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span>音樂</span>
+    </button>
+    <button class="chip" id="sound" aria-label="開啟音效" title="開啟音效" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9H6V7H8V5H10V3H13V21H10V19H8V17H6V15H2Z"/>
       <path class="waves" d="M15 8H17V10H19V14H17V16H15V13H17V11H15ZM18 4H20V6H22V9H24V15H22V18H20V20H18V17H20V14H22V10H20V7H18Z"/>
       <path class="mute" d="M15 8H18V10H20V8H23V11H21V13H23V16H20V14H18V16H15V13H17V11H15Z"/></svg>
+      <span>音效</span>
     </button>
+    </div>
     <button class="chip" id="help" aria-label="玩法說明" title="玩法說明">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5H8V3H17V5H19V11H17V13H14V16H10V12H12V10H15V7H10V9H6ZM10 18H14V22H10Z"/></svg>
     </button>

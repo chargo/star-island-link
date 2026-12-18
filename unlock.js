@@ -1,9 +1,10 @@
 const $ = id => document.getElementById(id);
 const field = $('password');
 const guide = $('instructions');
-let enabled = true, audio, pauseGame;
+let audio, pauseGame;
+const isOn = id => $(id).getAttribute('aria-pressed')==='true';
 function tone(notes) {
-  if (!enabled || !window.AudioContext) return;
+  if (!isOn("sound") || !window.AudioContext) return;
   try {
     audio ??= new AudioContext();
     if (audio.state === 'suspended') audio.resume();
@@ -21,12 +22,16 @@ function label(button,text) {
   button.title=text;
   button.setAttribute('aria-label',text);
 }
-$('sound').onclick=()=>{
-  enabled=!enabled;
-  $('sound').setAttribute('aria-pressed',String(enabled));
-  label($('sound'),enabled?'關閉音效':'開啟音效');
-  tone([659,880]);
-};
+for(const [id,name] of [['music','音樂'],['sound','音效']]) {
+  const button=$(id);
+  button.onclick=()=>{
+    const enabled=!isOn(id);
+    button.setAttribute('aria-pressed',String(enabled));
+    label(button,(enabled?'關閉':'開啟')+name);
+    if(id==='sound' && enabled) tone([659,880]);
+    button.dispatchEvent(new Event('audiochange'));
+  };
+}
 $('help').onclick=()=>{
   tone([523,659]);
   pauseGame?.();
